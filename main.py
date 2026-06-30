@@ -15,6 +15,19 @@ def reverse_dna(dna):
         reversed += reverse
     return reversed
 
+def complement_dna(dna):
+     complement_sequence = ""
+     base_pair = {
+          "A":"T",
+          "T":"A",
+          "G":"C",
+          "C":"G"
+     }
+     for base in dna:
+          complement_pair = base_pair[base]
+          complement_sequence += complement_pair
+     return complement_sequence
+
 dna = input("Enter the DNA sequence:")
 if(dna==""):
     print("Input can't be empty.\nPlease enter a valid DNA sequence.")
@@ -27,3 +40,5 @@ else:
          cleaned_dna = result
          reversed_dna = reverse_dna(cleaned_dna)
          print(f"Reverse DNA: {reversed_dna}")
+         complement_strand = complement_dna(reversed_dna)
+         print(f"Reverse complement DNA: {complement_strand}")
