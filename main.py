@@ -2,18 +2,17 @@ def validate_dna(dna):
     dna = dna.upper()
     dna = dna.replace(" ","")
     for letter in dna:
-            if(letter not in "ATGC"):
+            if letter not in "ATGC":
                  return False, letter
     else:
          return True, dna
 
 def reverse_dna(dna):
     n = len(dna)
-    reversed =""
-    for i in range(0,n):
-        reverse = dna[(n-i-1):(n-i)]
-        reversed += reverse
-    return reversed
+    reversed_sequence =""
+    for i in range(n):
+        reversed_sequence += dna[n-i-1]
+    return reversed_sequence
 
 def complement_dna(dna):
      complement_sequence = ""
@@ -29,7 +28,7 @@ def complement_dna(dna):
      return complement_sequence
 
 dna = input("Enter the DNA sequence:")
-if(dna==""):
+if not dna:
     print("Input can't be empty.\nPlease enter a valid DNA sequence.")
 else:
     valid,result = validate_dna(dna)
